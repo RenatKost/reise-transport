@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model BookingRequest {
+  id              Int      @id @default(autoincrement())
+  requestId       String   @unique
+  
+  // Route
+  originCountry   String
+  originCity      String
+  destCountry     String
+  destCity        String
+  
+  // Details
+  travelDate      String
+  travelTime      String
+  passengers      Int
+  
+  // Transport
+  vehicleCategory String
+  tripFormat      String
+  
+  // Contact
+  name            String
+  email           String
+  phone           String
+  company         String?
+  comments        String?
+  
+  // Status
+  status          String   @default("new")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+}
+
+model Vehicle {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  category    String
+  name        String
+  seatsMin    Int
+  seatsMax    Int
+  description String
+  features    String
+  image       String
+  priceFrom   Float
+  createdAt   DateTime @default(now())
+}
+
+model Route {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  origin      String
+  destination String
+  distance    Int
+  duration    String
+  description String
+  highlights  String
+  image       String?
+  createdAt   DateTime @default(now())
+}
